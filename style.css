@@ -1,0 +1,805 @@
+/* Global Reset and Typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    /* Prevent jittery scrollbar appearance during fast scrolls */
+    overscroll-behavior: none;
+}
+
+::selection {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* Scroll Container Setup */
+.scroll-container {
+    position: relative;
+    /* We will use 500vh to ensure we have a long scroll track for 200 frames */
+    height: 500vh;
+    width: 100vw;
+}
+
+/* The Viewport that stays fixed while we scroll through the container */
+.sticky-view {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: #000;
+}
+
+/* Navigation Bar */
+.top-nav {
+    position: absolute;
+    top: 20px;
+    left: 5vw;
+    right: 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+}
+
+.nav-logo {
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 30px;
+    border-radius: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+.nav-cta {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-cta:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.3);
+}
+
+/* The Canvas itself */
+#hero-canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Will be sized dynamically in JS to emulate object-fit: cover */
+    max-width: none;
+    z-index: 1;
+}
+
+/* Overlay Text Configurations */
+.hero-text-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+    max-width: 800px;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 1;
+    visibility: visible;
+}
+
+.hidden-on-load {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.hero-text-overlay h1 {
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 25px;
+    background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.7) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0px 4px 60px rgba(255,255,255,0.2);
+}
+
+.hero-text-overlay h2 {
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    color: #fff;
+    text-shadow: 0px 4px 40px rgba(255,255,255,0.1);
+}
+
+.hero-text-overlay p {
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 35px;
+}
+
+.primary-cta {
+    background: rgba(255, 255, 255, 0.08); /* slight translucency */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: 400;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.primary-cta:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Social Proof Section */
+.social-proof-overlay {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: 90%;
+    max-width: 1000px;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 1;
+    visibility: visible;
+}
+
+.social-proof-overlay h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 25px;
+    letter-spacing: 0.01em;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-box .icon {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+}
+
+/* Preloader styles */
+#preloader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #050505;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin { 
+    to { transform: rotate(360deg); } 
+}
+
+.progress-bar-container {
+    width: 200px;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    transition: width 0.1s ease;
+}
+
+/* =========================================
+   Apple-Style Liquid Glass UI Overhaul
+   ========================================= */
+
+/* Animated Background Refraction Wrapper */
+.blob-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0; /* Sits behind content, but inside .landing-content */
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    filter: blur(80px);
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: liquidMorph 15s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+    top: 10%;
+    left: 20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(64,156,255,0.4) 0%, rgba(0,0,0,0) 70%);
+}
+
+.blob-2 {
+    top: 40%;
+    right: 15%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(147,112,219,0.3) 0%, rgba(0,0,0,0) 70%);
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    bottom: 10%;
+    left: 40%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(46,204,113,0.2) 0%, rgba(0,0,0,0) 70%);
+    animation-delay: -10s;
+}
+
+@keyframes liquidMorph {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+    50% {
+        transform: translate(5vw, 10vh) scale(1.1) rotate(180deg);
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    }
+    100% {
+        transform: translate(-5vw, -5vh) scale(0.9) rotate(360deg);
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+}
+
+/* Base Glassmorphism Panel */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(24px); /* Core Apple glass effect */
+    -webkit-backdrop-filter: blur(24px); /* Safari support */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.2); /* Highlight top edge for depth */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* Micro-interactions Base */
+.interactive {
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* Smooth Apple-like spring */
+}
+
+.interactive:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.text-focus {
+    background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.5) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0px 4px 20px rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   Landing Page Sections 
+   ========================================= */
+
+.landing-content {
+    background-color: transparent; /* Changed from #050505 to let blobs show */
+    position: relative;
+    z-index: 2; /* Sits below the sticky canvas initially, but scrolls over/after it */
+}
+
+.content-section {
+    padding: 100px 5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-top: none; /* Removed for cleaner glass look */
+    position: relative;
+    z-index: 10;
+}
+
+.content-section.bkg-alt {
+    background: radial-gradient(circle at top, rgba(20,20,30,0.8) 0%, #050505 100%);
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.content-section h2 {
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    line-height: 1.6;
+}
+
+/* Grids */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+/* Cards */
+.card {
+    /* Styles now handled primarily by .glass-panel */
+    padding: 40px 30px;
+    text-align: left;
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+}
+
+/* Process Steps */
+.process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 800px;
+    margin: 50px auto 0 auto;
+    text-align: left;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    padding-left: 50px;
+    position: relative;
+}
+
+.step-num {
+    position: absolute;
+    left: 0;
+    top: -5px;
+    font-size: 2rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.1);
+}
+
+.step h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+}
+
+/* Lead Capture Form */
+.form-container {
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 800px;
+}
+
+.capture-form {
+    width: 100%;
+    max-width: 500px;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    gap: 15px;
+}
+
+.glass-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.glass-input:focus {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+    transform: scale(1.02);
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+    color: #000;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+}
+
+.submit-btn:hover {
+    box-shadow: 0 8px 25px rgba(255,255,255,0.4);
+}
+
+.capture-form small {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
+    margin-top: 10px;
+}
+
+/* FAQs */
+.faq-container {
+    padding: 50px;
+    max-width: 900px;
+}
+
+.faq-accordion {
+    width: 100%;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.faq-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 25px 20px;
+    border-radius: 12px;
+}
+
+.faq-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.faq-question {
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.toggle {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 300;
+}
+
+.faq-answer {
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+    margin-top: 15px;
+    /* Normally handled by JS, but keeping visible for static layout Demo */
+}
+
+/* Pricing Section */
+.pricing-grid {
+    align-items: center;
+    max-width: 1000px;
+    margin: 50px auto 0 auto;
+}
+
+.pricing-card {
+    padding: 50px 40px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card.popular {
+    border-top: 1px solid rgba(64,156,255, 0.5); /* Highlight color */
+    box-shadow: 0 15px 45px rgba(64,156,255, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    z-index: 11;
+}
+
+.pricing-card.popular:hover {
+    transform: scale(1.07);
+    box-shadow: 0 25px 60px rgba(64,156,255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    color: #000;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.price {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 20px 0;
+    display: flex;
+    align-items: flex-start;
+}
+
+.price span:first-child {
+    font-size: 1.5rem;
+    margin-top: 10px;
+}
+
+.price .term {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 400;
+    margin-top: auto;
+    margin-bottom: 10px;
+    margin-left: 5px;
+}
+
+.features-list {
+    list-style: none;
+    margin: 30px 0 40px 0;
+    flex-grow: 1;
+}
+
+.features-list li {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.pricing-btn {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pricing-btn.primary {
+    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+    color: #000;
+    border: none;
+    box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+}
+
+/* Final CTA */
+#final-cta {
+    padding: 150px 5vw;
+    position: relative;
+    z-index: 10;
+}
+
+.primary-cta.large {
+    font-size: 1.2rem;
+    padding: 20px 40px;
+    margin-top: 30px;
+    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 50px 5vw;
+}
+
+footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.footer-logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+    opacity: 0.5;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.copyright {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.8rem;
+}
+
+/* GSAP Fade in classes for scroll animations (Optional detail) */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin { 
+    to { transform: rotate(360deg); } 
+}
+
+.progress-bar-container {
+    width: 200px;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    transition: width 0.1s ease;
+}
+
+/* Post-sequence content */
+.content-section {
+    min-height: 100vh;
+    width: 100vw;
+    background-color: #111;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.content-section h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.content-section p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 600px;
+}

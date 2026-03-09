@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immersive Scroll Animation</title>
+    <!-- Modern Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- This container gives us enough height to scroll through -->
+    <div class="scroll-container">
+        
+        <!-- The sticky element remains pinned while scrolling within the container -->
+        <div class="sticky-view">
+            <canvas id="hero-canvas"></canvas>
+
+            <!-- Top Navigation Bar -->
+            <nav class="top-nav">
+                <div class="nav-logo">Pexovia.ai</div>
+                <div class="nav-links">
+                    <a href="#">About</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Why Pexovia.ai</a>
+                    <a href="#">Buyer Intelligence</a>
+                </div>
+                <button class="nav-cta">Book a Meeting</button>
+            </nav>
+
+            <!-- Cinematic Overlay Text Elements -->
+            <div id="text-1" class="hero-text-overlay">
+                <h1>AI Optimizing Lead<br>Generation Strategies</h1>
+                <p>Easily turn website traffic into confirmed meetings with our<br>seamless lead generation tool to boost your business growth</p>
+                <button class="primary-cta">Experience a Demo</button>
+            </div>
+            
+            <!-- Social Proof Section -->
+            <div id="social-proof" class="social-proof-overlay">
+                <h3>Trusted By Leading Companies</h3>
+                <div class="logo-container">
+                    <!-- Using text icons for now, but ready for custom SVGs if provided -->
+                    <div class="logo-box"><span class="icon">ChatGPT</span></div>
+                    <div class="logo-box"><span class="icon">Meta</span></div>
+                    <div class="logo-box"><span class="icon">Tesla</span></div>
+                    <div class="logo-box"><span class="icon">Cloudflare</span></div>
+                    <div class="logo-box"><span class="icon">Apple</span></div>
+                    <div class="logo-box"><span class="icon">Google</span></div>
+                </div>
+            </div>
+
+            <div id="text-2" class="hero-text-overlay hidden-on-load">
+                <h2>Fluid Transitions</h2>
+                <p>Seamless frame-by-frame interpolation.</p>
+            </div>
+            
+            <div id="text-3" class="hero-text-overlay hidden-on-load">
+                <h2>Immersive Storytelling</h2>
+                <p>Driven purely by your interaction.</p>
+            </div>
+
+            <!-- Preloader UI -->
+            <div id="preloader">
+                <div class="spinner"></div>
+                <p>Loading frames...</p>
+                <div class="progress-bar-container">
+                    <div id="progress-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Landing Page Content Flow -->
+    <main class="landing-content">
+        <!-- Animated Background Elements for Liquid Refraction -->
+        <div class="blob-wrapper">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+        
+        <!-- Unique Value Proposition (UVP) -->
+        <section id="uvp" class="content-section text-focus fade-in">
+            <h2>The Only Tool Built for Absolute Conversion</h2>
+            <p class="section-subtitle">We don't just generate traffic; we orchestrate a system that guarantees your calendars stay fully booked. Discover why top-tier enterprises trust Pexovia.ai to revolutionize their sales pipelines.</p>
+        </section>
+
+        <!-- Features and Benefits -->
+        <section id="features" class="content-section fade-in">
+            <div class="container">
+                <h2 class="text-focus">Powerful Features, Tangible Outcomes</h2>
+                <div class="grid-3">
+                    <div class="card glass-panel interactive">
+                        <div class="card-icon">🧠</div>
+                        <h3>AI Intent Scoring</h3>
+                        <p>Automatically prioritize leads based on thousands of behavioral data points so your team only calls those ready to buy.</p>
+                    </div>
+                    <div class="card glass-panel interactive">
+                        <div class="card-icon">⚡</div>
+                        <h3>Real-time Routing</h3>
+                        <p>Instantly connect hot leads directly to your top performers' calendars within seconds of capture.</p>
+                    </div>
+                    <div class="card glass-panel interactive">
+                        <div class="card-icon">📊</div>
+                        <h3>Deep Analytics</h3>
+                        <p>Track every micro-conversion and clearly trace revenue back to the exact campaign that sourced it.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works / Process -->
+        <section id="how-it-works" class="content-section fade-in">
+            <div class="container">
+                <h2>How It Works</h2>
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-num">01</div>
+                        <h3>Integrate Seamlessly</h3>
+                        <p>Connect your existing CRM and data sources with a single click. Zero coding required.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">02</div>
+                        <h3>AI Optimization</h3>
+                        <p>Our machine learning models digest your historical data to instantly predict ideal customer profiles.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">03</div>
+                        <h3>Scale Meetings</h3>
+                        <p>Watch as verified, high-intent meetings begin flowing directly into your sales reps' schedules.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lead Capture Form -->
+        <section id="lead-capture" class="content-section fade-in">
+            <div class="container form-container glass-panel">
+                <div class="form-text text-focus">
+                    <h2>Get Your Custom Playbook</h2>
+                    <p>Enter your details to receive a free, AI-generated teardown of your current lead strategy.</p>
+                </div>
+                <form class="capture-form">
+                    <div class="input-group">
+                        <input type="text" placeholder="First Name" class="glass-input interactive" required>
+                        <input type="text" placeholder="Last Name" class="glass-input interactive" required>
+                    </div>
+                    <input type="email" placeholder="Work Email" class="glass-input interactive" required>
+                    <button type="submit" class="submit-btn interactive">Send My Teardown</button>
+                    <small>We respect your privacy. Unsubscribe at any time.</small>
+                </form>
+            </div>
+        </section>
+
+        <!-- Objection Busters / FAQs -->
+        <section id="faqs" class="content-section fade-in">
+            <div class="container glass-panel faq-container">
+                <h2 class="text-focus">Frequently Asked Questions</h2>
+                <div class="faq-accordion">
+                    <div class="faq-item interactive">
+                        <h4 class="faq-question">How fast can we see results? <span class="toggle">+</span></h4>
+                        <div class="faq-answer"><p>Most of our clients see a 40% increase in booked meetings within the first 14 days of integrating Pexovia.ai.</p></div>
+                    </div>
+                    <div class="faq-item interactive">
+                        <h4 class="faq-question">Does it integrate with Salesforce and HubSpot? <span class="toggle">+</span></h4>
+                        <div class="faq-answer"><p>Yes, we offer out-of-the-box native integrations for Salesforce, HubSpot, Marketo, and 30+ other CRMs via our API.</p></div>
+                    </div>
+                    <div class="faq-item interactive">
+                        <h4 class="faq-question">Is it secure and compliant? <span class="toggle">+</span></h4>
+                        <div class="faq-answer"><p>Absolutely. We are fully SOC2 Type II and GDPR compliant, ensuring your data is handled with enterprise-grade security.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="content-section fade-in">
+            <div class="container">
+                <h2 class="text-focus">Transparent Pricing</h2>
+                <div class="grid-2 pricing-grid">
+                    <div class="pricing-card glass-panel interactive">
+                        <h3>Growth</h3>
+                        <div class="price"><span>$</span>999<span class="term">/mo</span></div>
+                        <ul class="features-list">
+                            <li>✓ Up to 10,000 monthly visitors</li>
+                            <li>✓ Basic AI Intent Scoring</li>
+                            <li>✓ Standard CRM Integrations</li>
+                            <li>✓ Email Support</li>
+                        </ul>
+                        <button class="pricing-btn interactive">Start Free Trial</button>
+                    </div>
+                    <div class="pricing-card popular glass-panel interactive">
+                        <div class="badge">Most Popular</div>
+                        <h3>Enterprise</h3>
+                        <div class="price"><span>$</span>2,499<span class="term">/mo</span></div>
+                        <ul class="features-list">
+                            <li>✓ Unlimited visitors</li>
+                            <li>✓ Advanced Predictive Models</li>
+                            <li>✓ Custom API Access</li>
+                            <li>✓ Dedicated Success Manager</li>
+                        </ul>
+                        <button class="pricing-btn primary interactive">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Call to Action -->
+        <section id="final-cta" class="content-section fade-in">
+            <h2 class="text-focus">Ready to transform your pipeline?</h2>
+            <p>Join the thousands of companies booking more revenue with Pexovia.ai.</p>
+            <button class="primary-cta large interactive">Experience a Demo</button>
+        </section>
+        
+        <footer>
+            <div class="container">
+                <div class="footer-logo">Pexovia.ai</div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                </div>
+                <p class="copyright">© 2026 Pexovia.ai. All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
